@@ -1,0 +1,4 @@
+grafana:
+  existingSecret: promgra-grafana-admin
+  service:
+    port: 3113

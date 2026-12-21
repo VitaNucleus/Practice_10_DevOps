@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-config
+data:
+  prometheus.yml: |-
+{{ .Files.Get "files/prometheus.yml" | indent 4 }}
+  blackbox.yml: |-
+{{ .Files.Get "files/blackbox.yml" | indent 4 }}
+  grafana-datasource.yml: |-
+{{ .Files.Get "files/grafana-datasource.yml" | indent 4 }}
